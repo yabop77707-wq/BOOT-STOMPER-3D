@@ -1,17 +1,15 @@
-name: Android APK build
+name: Build Android APK
+
 on:
   push:
-    paths:
-      - '**.gd'
-      - '**.tscn'
-      - '**.tres'
-      - '**.godot'
-      - 'project.godot'
-      - 'export_presets.cfg'
-      - '.github/workflows/android.yml'
+    branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  build-android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,34 +21,18 @@ jobs:
           java-version: '17'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          packages: 'platform-tools'
-      - name: Install Android packages
-        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-      - name: Install Godot 4.3 and Android export templates
-        shell: bash
-        run: |
-          set -euxo pipefail
-          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.3.stable"
-          curl -L --fail --retry 3 "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot/godot.zip"
-          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
-          sudo install -m 0755 "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" /usr/local/bin/godot
-          curl -L --fail --retry 3 "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -o "$RUNNER_TEMP/godot/templates.tpz"
-          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
-          cp -a "$RUNNER_TEMP/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
-          printf '4.3.stable' > "$HOME/.local/share/godot/export_templates/4.3.stable/version.txt"
-      - name: Import project
-        run: godot --headless --editor --path . --quit
-      - name: Export debug APK
-        run: |
-          mkdir -p build
-          godot --headless --path . --export-debug "Android" build/BOOT-STOMPER-3D.apk
-      - name: Verify APK
-        run: test -s build/BOOT-STOMPER-3D.apk
-      - name: Upload APK artifact
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BOOT-STOMPER-3D-Android-APK
-          path: build/BOOT-STOMPER-3D.apk
+          name: BOOT-STOMPER-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

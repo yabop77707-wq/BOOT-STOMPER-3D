@@ -1,19 +1,17 @@
 # BOOT STOMPER 3D
 
-A small Godot 4 mobile-friendly 3D prototype: play as a giant furry in oversized rubber boots and flatten abandoned cars in a scrapyard.
+A native Android 3D prototype. Play as a giant furry in oversized yellow rubber boots and crush abandoned cars in a junkyard.
 
-## Run locally
-1. Install Godot 4.3 or later.
-2. Clone this repository and open `project.godot`.
-3. Press F6/F5 to run the scene.
+## Android controls
+- Left on-screen joystick: move around the scrapyard.
+- Orange STOMP button: stomp and crush nearby cars.
+- The game runs in landscape orientation.
 
-## Controls
-- Keyboard: WASD or arrow keys to move; Space to stomp.
-- Touch: directional buttons at lower-left; STOMP button at lower-right.
-- Walk close to a car and stomp to squash it. Each car counts once.
+## Build the APK using GitHub only
+1. Open the **Actions** tab in this repository.
+2. Select **Build Android APK** and press **Run workflow** (pushes to main also trigger a build).
+3. Wait for the workflow to finish successfully.
+4. Open the run and download the **BOOT-STOMPER-APK** artifact.
+5. Extract the ZIP and install `app-debug.apk` on your Android phone. Android may ask you to allow installation from your browser or file manager.
 
-## Android
-The project is configured for Godot's Compatibility renderer. To export an APK, install the Android build template and configure an Android export preset in Godot Editor (Project > Export). The GitHub workflow in this repository performs a headless validation; Android export still requires a configured Android SDK/export preset.
-
-## Prototype note
-The character and vehicles are procedural placeholder meshes made in Godot, not final artist-made assets. The game loop, controls, scrapyard and squash scoring are the first playable prototype.
+The APK is built on a GitHub-hosted runner. You do not need to install Android Studio, Gradle, or a game engine locally.

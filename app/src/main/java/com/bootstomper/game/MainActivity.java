@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
             c.drawText("УДАР",w-115,h-84,p);
             p.setTextAlign(Paint.Align.LEFT); p.setTextSize(16);
             p.setColor(0xfff6f1dc); c.drawText("BOOT STOMPER 3D",24,35,p);
-            p.setTextSize(12); c.drawText("ЛЕВЫЙ ДЖОЙСТИК • ПРАВАЯ КНОПКА — ТОПОТ",24,55,p);
+            p.setTextSize(12); c.drawText("ЛЕВЫЙ ДЖОЙСТИК • ПРАВАЯ КНОПКА — ТОПОТ",24,55,p);\n            p.setTextSize(15); c.drawText("РАЗДАВЛЕНО: " + game.renderer.crushed,24,80,p);
         }
         @Override public boolean onTouchEvent(MotionEvent e) {
             float x=e.getX(), y=e.getY(), w=getWidth(), h=getHeight();
